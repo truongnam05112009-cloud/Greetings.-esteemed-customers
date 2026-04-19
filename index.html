@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>NAM HỎI YIP ĐÁP</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* sticker bay */
+.sticker {
+    position: absolute;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+.container {
+    width: 90%;
+}
+
+h1 {
+    font-size: 60px;
+    color: white;
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+}
+
+h2 {
+    font-size: 45px;
+    color: white;
+}
+
+button {
+    padding: 18px 35px;
+    font-size: 25px;
+    border: none;
+    border-radius: 30px;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* nút */
+#yes {
+    background: #ff3d6d;
+    color: white;
+}
+
+#no {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Trang đầu -->
+    <div id="home">
+        <h1>💖 NAM HỎI YIP ĐÁP 💖</h1>
+        <button onclick="start()">lẹt gâu 🚀</button>
+    </div>
+
+    <!-- Câu hỏi -->
+    <div id="quiz" class="hidden">
+        <h2 id="qtext">Bạn thấy Nam cute không? 😏</h2>
+        <button id="yes" onclick="yesClick()">Có 💕</button>
+        <button id="no" onclick="noClick()" onmouseover="moveNo()">Không 💀</button>
+    </div>
+
+</div>
+
+<script>
+let step = 0;
+let noScale = 1;
+
+/* chuyển trang */
+function start(){
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+}
+
+/* sticker bay */
+setInterval(()=>{
+    let s = document.createElement("div");
+    s.className = "sticker";
+    let icons = ["💖","✨","🔥","😍","💘"];
+    s.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = (20 + Math.random()*20) + "px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),6000);
+},300);
+
+/* chọn có */
+function yesClick(){
+    document.getElementById("quiz").innerHTML =
+        "<h2>Nam cute: vk anh bá vcl !!! 😎🔥💖</h2>";
+}
+
+/* chọn không */
+function noClick(){
+    step++;
+
+    if(step === 1){
+        document.getElementById("qtext").innerText = "Bạn có chắc chắn không? 🤨";
+    } else {
+        noScale *= 0.7;
+        document.getElementById("no").style.transform = "scale(" + noScale + ")";
+    }
+}
+
+/* né chuột */
+function moveNo(){
+    let btn = document.getElementById("no");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random()*80 + "%";
+    btn.style.top = Math.random()*80 + "%";
+}
+</script>
+
+</body>
+</html>
